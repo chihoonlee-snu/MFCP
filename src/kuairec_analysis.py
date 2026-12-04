@@ -91,16 +91,6 @@ RUN_CONFIG: Dict[str, object] = {
 }
 
 
-def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--smoke",
-        action="store_true",
-        help="Run two masks and ranks 2/3 with lightweight smoke-test scores.",
-    )
-    return parser.parse_args()
-
-
 def analysis_cache_path() -> Path:
     return ROOT.parent / "data" / "kuairec_health_cache.npz"
 
@@ -701,25 +691,9 @@ def run_analysis(config: Dict[str, object]) -> None:
 
 def main() -> None:
     configure_console_streams()
-    args = parse_args()
+    argparse.ArgumentParser(description=__doc__).parse_args()
     config = dict(RUN_CONFIG)
     config["python_exe"] = sys.executable
-    if args.smoke:
-        config.update(
-            {
-                "als_ranks": [2, 3],
-                "N": 2,
-                "p_obs": 0.995,
-                "r_mode": "fixed",
-                "r": 5,
-                "n_sub": 3,
-                "mc_maxit": 3,
-                "outdir": str(ROOT.parent / "results" / "real_data_smoke"),
-                "parallel_workers": 2,
-                "gurobi_threads": 2,
-                "solve_time_limit": 30.0,
-            }
-        )
     run_analysis(config)
 
 
