@@ -17,6 +17,8 @@ This runs the **group mean difference** experiment for Table 1. It uses 200 repl
 
 ## Read the implementation
 
+For a file-by-file description of the Python modules, see the [source guide](src/README.md).
+
 | Step | Where to look |
 | --- | --- |
 | Complete the matrix | [ALS estimation](src/als_projection.py) fits low-rank factors to the training entries. |
