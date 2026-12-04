@@ -1,6 +1,9 @@
 # MFCP
 
-Code for *Conformalized Projection Intervals for Downstream Functionals of Partially Observed Matrices*.
+Code for *Conformalized Projection Intervals for Downstream Functionals of Partially Observed Matrices*
+by Chihoon Lee, Kyoowon Kim, and Sungkyu Jung.
+
+Accepted at the AAAI Conference on Artificial Intelligence (AAAI-27).
 
 Given a partially observed matrix, MFCP constructs a conformal region for its missing entries, then projects that region onto a quantity of interest. For the group mean difference in Table 1, for example, the lower and upper endpoints come from minimizing and maximizing the difference over admissible matrix completions. The repository also implements variance contrasts, a regression coefficient, the largest singular value, and a joint mean–variance target.
 
