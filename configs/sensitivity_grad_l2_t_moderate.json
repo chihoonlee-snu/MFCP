@@ -1,0 +1,12 @@
+{
+  "experiment": "standard",
+  "run_config": {
+    "functional": "group_mean_difference", "outdir": "results/sensitivity_grad_l2_t_moderate", "N": 20, "save_every": 5,
+    "n": 500, "m": 500, "data_rank": 20, "noise_model": ["gaussian", 0.1, null], "entry_lower_bound": -10.0, "entry_upper_bound": 10.0,
+    "missing_type": "homogeneous", "p_obs": [0.8], "r_mode": "fraction", "r_fraction": 0.8, "n_sub": 20,
+    "alpha": 0.1, "calibration_split_ratio": 0.8, "interval_endpoint": "midpoint", "seed": 12345,
+    "optimization_by_p_obs": {"0.8": {"solve_time_limit": 300.0, "absolute_gap_tol": 0.01, "relative_mip_gap": null}},
+    "parallel_workers": 4, "gurobi_threads": 8, "mip_focus": 3, "numeric_focus": 2, "obbt": 2, "cmc_entry_scope": "functional"
+  },
+  "methods": [["MFCP-Maj-grad-l2", null, 0.1, 20], ["MFCP-Maj-grad-l2", null, 0.2, 20], ["MFCP-Maj-grad-l2", null, 0.3, 20], ["MFCP-Maj-grad-l2", null, 0.4, 20], ["MFCP-Maj-grad-l2", null, 0.5, 20], ["MFCP-Maj-grad-l2", null, 0.6, 20], ["MFCP-Maj-grad-l2", null, 0.7, 20], ["MFCP-Maj-grad-l2", null, 0.8, 20], ["MFCP-Maj-grad-l2", null, 0.9, 20], ["MFCP-Maj-grad-l2", null, 1.0, 20]]
+}
