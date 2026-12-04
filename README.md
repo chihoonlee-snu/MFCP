@@ -23,8 +23,8 @@ For a file-by-file description of the Python modules, see the [source guide](src
 | Matrix completion | [ALS estimation](src/als_projection.py) fits low-rank factors to the training entries. |
 | Calibrate a region | [Conformal scores](src/projection_scores.py) computes residual scores and subset-specific weighted quantiles. The `grad` score uses the raw gradient direction. The `grad-l2` score combines the residual norm with a normalized directional term controlled by `t`. |
 | Define admissible completions | [Subset construction](src/subset_cmc.py) builds the full missing set for MFCP-Full or samples subsets and constructs voting constraints for MFCP-Maj. |
-| Project onto a target | Start with the [group mean difference](src/group_mean_difference_projection.py) for a linear objective. Compare the [variance difference](src/group_var_difference_projection.py), [regression coefficient](src/beta1_projection.py), [largest singular value](src/singular_projection.py), or [joint mean–variance target](src/group_mean_var_projection.py). |
-| Run an experiment | The [experiment runner](src/run_experiment.py) loads the selected JSON configuration. For Tables 1 and 2 it dispatches to the [joint simulation](src/simulation_joint.py). |
+| Projection | Start with the [group mean difference](src/group_mean_difference_projection.py) for a linear objective. Compare the [variance difference](src/group_var_difference_projection.py), [regression coefficient](src/beta1_projection.py), [largest singular value](src/singular_projection.py), or [joint mean–variance target](src/group_mean_var_projection.py). |
+| Experiment | The [experiment runner](src/run_experiment.py) loads the selected JSON configuration. For Tables 1 and 2 it dispatches to the [joint simulation](src/simulation_joint.py). |
 
 ## Find an experiment
 
