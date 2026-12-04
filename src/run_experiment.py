@@ -78,7 +78,6 @@ def main() -> None:
     if experiment == "scalability":
         module.main()
     elif experiment == "real_data":
-        module.validate_configs(config)
         module.run_analysis(config)
     else:
         module.main([])

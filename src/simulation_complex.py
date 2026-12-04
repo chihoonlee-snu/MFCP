@@ -213,68 +213,6 @@ def make_fixed_training_folds(
     return folds
 
 
-def kuai_als_solve_weighted_columns(
-    matrix: np.ndarray,
-    left_factor: np.ndarray,
-    observed: np.ndarray,
-    *,
-    rank: int,
-) -> np.ndarray:
-    """One KuaiRec-style ALS side update."""
-    right_factor = np.zeros((matrix.shape[1], rank), dtype=float)
-    for column in range(matrix.shape[1]):
-        weighted_left = observed[:, column:column + 1].astype(float, copy=False) * left_factor
-        lhs = weighted_left.T @ weighted_left
-        rhs = weighted_left.T @ matrix[:, column:column + 1]
-        right_factor[column] = (np.linalg.pinv(lhs, rcond=1e-3) @ rhs).ravel()
-    return right_factor
-
-
-def fit_kuai_als_completion(
-    X: np.ndarray,
-    train_idx: np.ndarray,
-    *,
-    rank: int,
-    maxit: int,
-    tol: float,
-    entry_lower_bound: float,
-    entry_upper_bound: float,
-    seed: int,
-) -> np.ndarray:
-    """KuaiRec rank-CV ALS, adapted from a boolean mask to training indices."""
-    n, m = X.shape
-    fitted_rank = max(1, min(int(rank), n, m))
-    observed = np.zeros((n, m), dtype=bool)
-    indices = np.asarray(train_idx, dtype=int).reshape((-1, 2))
-    if indices.size:
-        observed[indices[:, 0], indices[:, 1]] = True
-    matrix = np.zeros((n, m), dtype=float)
-    matrix[observed] = X[observed]
-    omega = observed.astype(float)
-
-    rng = np.random.default_rng(int(seed))
-    left = rng.standard_normal((n, fitted_rank))
-    right = rng.standard_normal((m, fitted_rank))
-    previous = left @ right.T
-    for _ in range(int(maxit)):
-        left = kuai_als_solve_weighted_columns(
-            matrix.T, right, omega.T, rank=fitted_rank
-        )
-        right = kuai_als_solve_weighted_columns(
-            matrix, left, omega, rank=fitted_rank
-        )
-        current = left @ right.T
-        denominator = np.linalg.norm(current, ord="fro")
-        relative_change = (
-            np.linalg.norm(current - previous, ord="fro") / denominator
-            if denominator > 0.0 else math.inf
-        )
-        previous = current
-        if relative_change <= float(tol):
-            break
-    return np.clip(left @ right.T, entry_lower_bound, entry_upper_bound)
-
-
 def evaluate_rank_on_training_folds(
     X: np.ndarray,
     train_idx: np.ndarray,

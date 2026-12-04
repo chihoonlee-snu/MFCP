@@ -271,15 +271,6 @@ def sex_grouped_cache(arrays: Dict[str, np.ndarray]) -> Dict[str, np.ndarray]:
     }
 
 
-def r_config_fragment(config: Dict[str, object]) -> str:
-    mode = str(config.get("r_mode", "fixed")).strip().lower()
-    if mode == "fixed":
-        return f"r{compact_value(config['r'])}"
-    if mode == "fraction":
-        return f"rf{compact_value(config['r_fraction'])}"
-    raise ValueError(f"r_mode must be 'fixed' or 'fraction', got {mode!r}")
-
-
 def append_subset_r_argument(command: List[str], config: Dict[str, object]) -> None:
     mode = str(config.get("r_mode", "fixed")).strip().lower()
     if mode == "fixed":
@@ -304,11 +295,6 @@ def setting_specs(config: Dict[str, object]) -> List[Dict[str, object]]:
 
 def comma_indices(values: np.ndarray) -> str:
     return ",".join(str(int(value)) for value in values)
-
-
-def compact_value(value: object) -> str:
-    text = f"{value:g}" if isinstance(value, float) else str(value)
-    return text.replace("-", "m").replace(".", "d")
 
 
 def simulation_parallel_config(config: Dict[str, object]) -> Tuple[int, int]:
